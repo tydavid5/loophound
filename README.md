@@ -42,7 +42,7 @@ Note on format, please read this, it matters: this SKILL.md has no frontmatter b
 
 ## Use it
 
-Say this to your agent, in your own words:
+Send the command to your agent, in your own words:
 
 Audit this fix with loophound before we open the PR.
 
