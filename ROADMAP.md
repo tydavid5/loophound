@@ -1,6 +1,6 @@
 # Roadmap
 
-Version 0.1.1, Nov 28 2026. No dates are set for the items below. They are ideas for later, not promises.
+Version 0.1.2, Nov 28 2026. No dates are set for the items below. They are ideas for later, not promises.
 
 ## CLI, planned
 
