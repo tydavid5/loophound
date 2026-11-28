@@ -1,6 +1,6 @@
 # Loophound
 
-Version 0.1.0, Nov 28 2026. Skill name is lowercase loophound by spec, brand name is Loophound.
+Version 0.1.1, Nov 28 2026. Skill name is lowercase loophound by spec, brand name is Loophound.
 
 Stop opening a pull request, then finding the missed case in review.
 
@@ -36,7 +36,7 @@ mkdir -p .claude/skills
 cp -r loophound .claude/skills/loophound
 ```
 
-For Codex, the project path is `.agents/skills/loophound`, and the global path is `~/.agents/skills/loophound`. Make the folder first with mkdir -p, then copy, in the same way as above. For Cursor, the paths are `.agents/skills/loophound` or `.cursor/skills/loophound`. For Gemini CLI, the paths are `.gemini/skills/loophound` or `.agents/skills/loophound`. Paths change between releases, so if the skill does not show up, check that tool's docs for the exact path. The skill is plain Markdown, no build step, no dependencies.
+For Codex, the project path is `.agents/skills/loophound`, and the global path is `~/.agents/skills/loophound`. Make the folder first with mkdir -p, then copy, in the same way as above. For Cursor, the paths are `.agents/skills/loophound` or `.cursor/skills/loophound`. For Gemini CLI, the paths are `.gemini/skills/loophound` or `.agents/skills/loophound`. Paths change between releases, so if the skill does not show up, check that tool's docs for the exact path. The skill is plain Markdown, no build step, no dependencies. Install tested Nov 28 2026, from empty skills folders, for Claude Code global, Codex project, Cursor project, and Gemini CLI project, all four copies landed with SKILL.md and checklist.md intact, 122 lines and 107 lines. A local copy with the frontmatter block added was also tested outside this repo, name 9 characters, description 220 characters, both within their limits.
 
 Note on format, please read this, it matters: this SKILL.md has no frontmatter block in the repo, on purpose, to keep the file clean. The open standard says a SKILL.md needs a frontmatter block with name and description, and the description is the trigger that tells an agent when to load the skill. Claude Code treats name as optional and falls back to the folder name, but Cursor and Codex require the name and description in frontmatter. So in version 1, Loophound is a manual invoke skill. Say "Audit this fix with loophound" to your agent, or paste SKILL.md into your agent. That is the manual invoke path in version 1. Test it with your agent first, and report if it does not trigger. If you use Cursor or Codex and you want auto discovery, add a frontmatter block at the very top of your local copy only, not in this repo. The block has four parts, in order: an opening delimiter line, a name line, a description line, and a closing delimiter line. The name line must equal the folder name, loophound. The description line is: Audit an open source fix for loopholes, neighbouring cases, duplicates, and untested claims before opening a pull request. Use when a fix is built and the user wants to open a PR, or when a reviewer caught a missed case. That description is 220 characters, within the 1024 character limit, and the name loophound is 9 characters, within the 64 character limit. Without that local block, Cursor and Codex will not auto discover the skill, and Claude Code will fall back to the folder name only. The CLI, planned later, will add that block for you on install, so you will not need to do it by hand. See ROADMAP.md for the CLI and GitHub Action plans, with no date set.
 
@@ -69,6 +69,7 @@ See `examples.md` for real, public cases that shaped this skill:
 * TanStack Router, onError passed in both branches, so the PR case had to rest on the silent switch, not onError.
 * Wagmi, a hardhat test that fails on base too, so it is not your bug.
 * Aave, a fix that was technically sound and still closed, because it was a design disagreement, not a bug.
+* LangChain JS, expert level, invalid tool calls, 17 named cases, 698 agent tests passed, with a resumed thread case that would have broken in production.
 
 Each example names the lesson, and the check that would have caught it earlier.
 
@@ -78,7 +79,7 @@ Each example names the lesson, and the check that would have caught it earlier.
 * No code runs by itself. Loophound tells your agent, or you, what to check. It does not run tests, it does not open a PR, and it does not merge anything.
 * No GitHub Action yet. A CLI and a GitHub Action are ideas for later, with no date set, see ROADMAP.md.
 * Every example was checked live on Nov 28 2026, see VERIFIED.md for the state, title, and link for each one. If a PR changes state after that date, the example stays as a lesson, and the link will show the new state.
-* Loophound works on any PR, not just the ones in examples.md. The 7 real cases in examples.md are bug fix cases from one contributor. They are examples only. The steps in SKILL.md apply to features, docs, UI, API, and database changes too. See SKILL.md Step 3 for the generic case list, and examples.md sections 8 and 9 for generic docs and feature examples, labelled as generic, not real.
+* Loophound works on any PR, not just the ones in examples.md. The 8 real cases in examples.md are bug fix and agent cases from one contributor. They are examples only. The steps in SKILL.md apply to features, docs, UI, API, and database changes too. See SKILL.md Step 3 for the generic case list, and examples.md sections 8 and 9 for generic docs and feature examples, labelled as generic, not real.
 
 ## Files
 

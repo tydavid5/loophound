@@ -37,6 +37,11 @@ Note on test counts: the GitHub API gives title, state, and merged status, not t
 
 * PR 5578, wevm/viem, title fix: reject empty HTTP 200 RPC replies instead of resolving undefined, state closed, merged true. Link https://github.com/wevm/viem/pull/5578
 
+## LangChain JS
+
+* PR 12317, langchain-ai/langchainjs, title fix(agents): answer invalid tool calls before the next model call, state open, merged false. Link https://github.com/langchain-ai/langchainjs/pull/12317
+* Issue 12313, langchain-ai/langchainjs, title createAgent: invalid_tool_calls never get a ToolMessage, so a resumed thread can be rejected, state open as of Nov 28 2026. Link https://github.com/langchain-ai/langchainjs/issues/12313
+
 ## Flop Labs Yellowpaper
 
 * Issue 263, flop-labs/yellowpaper, title challenge: enforcement is not payoff-neutral, state open. Link https://github.com/flop-labs/yellowpaper/issues/263
